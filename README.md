@@ -6,7 +6,7 @@ Ported with the permission of the original author. Licensed under GPL-3.0, see `
 
 Formerly named "Fedora DiskInfo". This project is not affiliated with or endorsed by the Fedora Project or Red Hat.
 
-![Main window of the original LinDiskInfo](screenshots/main.webp)
+![Main window](screenshots/main.png)
 
 ## English
 

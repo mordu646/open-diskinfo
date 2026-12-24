@@ -5,7 +5,7 @@
 %global app_id io.github.mordu646.OpenDiskInfo
 
 Name:           open-diskinfo
-Version:        1.1.0
+Version:        1.1.1
 Release:        1%{?dist}
 Summary:        S.M.A.R.T. and NVMe drive health monitor
 License:        GPL-3.0-or-later
@@ -60,6 +60,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.meta
 %{_mandir}/man1/open-diskinfo.1*
 
 %changelog
+* Thu Dec 24 2026 mordu646 <mordu646@users.noreply.github.com> - 1.1.1-1
+- Add a screenshot to the README and AppStream metadata
+
 * Thu Dec 24 2026 mordu646 <mordu646@users.noreply.github.com> - 1.1.0-1
 - Rename to Open DiskInfo
 - Remove the illustrated background themes

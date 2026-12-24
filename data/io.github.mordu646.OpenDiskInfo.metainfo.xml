@@ -41,6 +41,14 @@ SPDX-License-Identifier: CC0-1.0
 
   <launchable type="desktop-id">io.github.mordu646.OpenDiskInfo.desktop</launchable>
 
+  <screenshots>
+    <screenshot type="default">
+      <caption>Health overview and attributes of an NVMe drive</caption>
+      <caption xml:lang="de">Zustandsübersicht und Attribute eines NVMe-Laufwerks</caption>
+      <image>https://raw.githubusercontent.com/mordu646/open-diskinfo/main/screenshots/main.png</image>
+    </screenshot>
+  </screenshots>
+
   <provides>
     <binary>open-diskinfo</binary>
   </provides>
@@ -56,6 +64,11 @@ SPDX-License-Identifier: CC0-1.0
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.1.1" date="2026-12-24">
+      <description>
+        <p>Add a screenshot for software centers.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-24">
       <description>
         <p>Rename the application to Open DiskInfo and remove the illustrated background themes.</p>
