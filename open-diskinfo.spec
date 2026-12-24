@@ -34,7 +34,8 @@ small helper that is authorized through polkit and calls smartctl.
 %autosetup
 
 %conf
-%cmake -G Ninja
+# Qt adds an $ORIGIN runpath by default, which is not needed in system paths
+%cmake -G Ninja -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
 
 %build
 %cmake_build
