@@ -3,15 +3,15 @@
 
 This guide describes publishing; it does not claim that the COPR project or package is already live.
 
-1. Create the COPR project `fedora-diskinfo` under the `mordu646` account and enable the intended Fedora targets.
-2. Publish the source repository `https://github.com/mordu646/fedora-diskinfo` with tag `v1.0.4`. The spec expects the GitHub release archive and directory `fedora-diskinfo-1.0.4`.
-3. Configure COPR to build from the tag or upload an SRPM generated with `rpmbuild -bs fedora-diskinfo.spec`.
+1. Create the COPR project `open-diskinfo` under the `mordu` account and enable the intended Fedora targets.
+2. Publish the source repository `https://github.com/mordu646/open-diskinfo` with tag `v1.1.0`. The spec expects the GitHub release archive and directory `open-diskinfo-1.1.0`.
+3. Configure COPR to build from the tag or upload an SRPM generated with `rpmbuild -bs open-diskinfo.spec`.
 4. Inspect the build log, `%check` results, RPM manifest and polkit path. Test installation and SMART access on Fedora before announcing availability.
 5. After a successful publication, enable and install:
 
    ```bash
-   sudo dnf copr enable mordu646/fedora-diskinfo
-   sudo dnf install fedora-diskinfo
+   sudo dnf copr enable mordu/open-diskinfo
+   sudo dnf install open-diskinfo
    ```
 
    With the repository enabled, the AppStream metainfo allows discovery from GNOME Software once metadata has been synchronized.

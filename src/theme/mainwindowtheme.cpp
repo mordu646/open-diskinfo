@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "../mainwindow.h"
-#include "themebackgroundwidget.h"
-#include "themeassetstore.h"
-#include "waifuthemes.h"
+#include "darkpalette.h"
 
 #include <QCryptographicHash>
 #include <QVariantList>
@@ -88,17 +86,11 @@ void MainWindow::applyTheme()
             QStringLiteral("dark");
     }
 
-    const WaifuTheme *waifuTheme =
-        WaifuThemes::find(
-            themeId
-        );
-
     if (
         themeId !=
             QStringLiteral("system") &&
         themeId !=
-            QStringLiteral("dark") &&
-        !waifuTheme
+            QStringLiteral("dark")
     ) {
         themeId =
             QStringLiteral("system");
@@ -110,7 +102,7 @@ void MainWindow::applyTheme()
 
     if (m_darkMode) {
         qApp->setPalette(
-            WaifuThemes::darkPalette(
+            ThemePalette::darkPalette(
                 m_systemPalette
             )
         );
@@ -120,34 +112,10 @@ void MainWindow::applyTheme()
         );
     }
 
-    waifuTheme =
-        WaifuThemes::find(
-            themeId
-        );
-
-    if (waifuTheme) {
-        setMinimumSize(
-            1320,
-            600
-        );
-
-        if (m_themeBackground) {
-            m_themeBackground->setTheme(
-                ThemeAssetStore::pixmap(
-                    waifuTheme->assetId
-                ),
-                waifuTheme->fallbackColor
-            );
-        }
-    } else {
-        setMinimumSize(
-            860,
-            600
-        );
-
-        if (m_themeBackground)
-            m_themeBackground->clearTheme();
-    }
+    setMinimumSize(
+        860,
+        600
+    );
 
     if (m_themeGroup) {
         for (QAction *action :

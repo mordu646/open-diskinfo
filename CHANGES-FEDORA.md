@@ -8,7 +8,14 @@
 
 This work starts from upstream `pacmanics/lindiskinfo`, HEAD `8f7cd82d4586bc25e877cbc5d57910f0fcd9faa7`.
 
-## Changes
+## Changes in 1.1.0
+
+- Renamed Fedora DiskInfo to Open DiskInfo: package, executable, helper, icon, AppStream, desktop entry and polkit IDs (`io.github.mordu646.OpenDiskInfo`).
+- Removed the ten illustrated background themes. A saved selection of one of them falls back to the system theme.
+- An autostart entry created under the old name is replaced on the first start.
+- Assisted-by: Claude
+
+## Changes in 1.0.4
 
 - Added a dedicated Qt Core SMART helper, polkit policy, RPM spec, COPR documentation and bilingual project README.
 - Renamed the Fedora package and executable to `fedora-diskinfo`, with package helper at `/usr/libexec/fedora-diskinfo/fedora-diskinfo-helper`.

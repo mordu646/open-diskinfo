@@ -3,14 +3,13 @@
 
 #pragma once
 
-#include <QPixmap>
-#include <QtGlobal>
+#include <QPalette>
 
-namespace ThemeAssetStore
+namespace ThemePalette
 {
 
-QPixmap pixmap(
-    quint32 assetId
+QPalette darkPalette(
+    const QPalette &systemPalette
 );
 
 }

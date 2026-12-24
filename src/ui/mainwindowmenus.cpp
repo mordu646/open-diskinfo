@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "../mainwindow.h"
-#include "../theme/waifuthemes.h"
 
 #include <QAction>
 #include <QActionGroup>
@@ -420,6 +419,8 @@ void MainWindow::buildMenus()
         m_settingsMenu->addAction(QString());
 
     m_startWithSystemAction->setCheckable(true);
+
+    migrateLegacyAutostart();
 
     m_startWithSystemAction->setChecked(
         QFile::exists(autostartPath())
@@ -876,17 +877,6 @@ void MainWindow::buildMenus()
             QString()
         );
 
-    m_themeMenu->addSeparator();
-
-    for (const WaifuTheme &theme :
-         WaifuThemes::all()) {
-
-        addThemeAction(
-            theme.id,
-            theme.displayName
-        );
-    }
-
     QString selectedTheme =
         settings.value(
             QStringLiteral("theme"),
@@ -909,10 +899,7 @@ void MainWindow::buildMenus()
         selectedTheme !=
             QStringLiteral("system") &&
         selectedTheme !=
-            QStringLiteral("dark") &&
-        !WaifuThemes::find(
-            selectedTheme
-        )
+            QStringLiteral("dark")
     ) {
         selectedTheme =
             QStringLiteral("system");
@@ -943,10 +930,7 @@ void MainWindow::buildMenus()
                 themeId !=
                     QStringLiteral("system") &&
                 themeId !=
-                    QStringLiteral("dark") &&
-                !WaifuThemes::find(
-                    themeId
-                )
+                    QStringLiteral("dark")
             ) {
                 return;
             }
@@ -981,11 +965,11 @@ void MainWindow::buildMenus()
         QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/pacmanics/lindiskinfo")));
     });
     m_helpMenu->addAction(QStringLiteral("GitHub"), this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/mordu646/fedora-diskinfo")));
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/mordu646/open-diskinfo")));
     });
 
     m_hamburgerButton = new QToolButton(menuBar());
-    m_hamburgerButton->setObjectName(QStringLiteral("fedoraDiskInfoMenuButton"));
+    m_hamburgerButton->setObjectName(QStringLiteral("openDiskInfoMenuButton"));
     m_hamburgerButton->setPopupMode(QToolButton::InstantPopup);
     m_hamburgerButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     const QIcon menuIcon = QIcon::fromTheme(QStringLiteral("open-menu-symbolic"));

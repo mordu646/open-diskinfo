@@ -100,13 +100,13 @@ int main(int argc, char *argv[])
 
     QGuiApplication::setDesktopFileName(
         QStringLiteral(
-            "io.github.mordu646.FedoraDiskInfo"
+            "io.github.mordu646.OpenDiskInfo"
         )
     );
 
     const QIcon applicationIcon(
         QStringLiteral(
-            ":/icons/fedora-diskinfo.png"
+            ":/icons/open-diskinfo.png"
         )
     );
 
@@ -119,7 +119,7 @@ int main(int argc, char *argv[])
     );
 
     QCoreApplication::setApplicationVersion(
-        QStringLiteral(FEDORA_DISKINFO_VERSION)
+        QStringLiteral(OPEN_DISKINFO_VERSION)
     );
 
     QCoreApplication::setOrganizationName(

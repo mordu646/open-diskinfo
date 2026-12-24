@@ -164,8 +164,26 @@ QString MainWindow::autostartPath() const
             QStandardPaths::ConfigLocation
         ) +
         QStringLiteral(
-            "/autostart/fedora-diskinfo.desktop"
+            "/autostart/open-diskinfo.desktop"
         );
+}
+
+void MainWindow::migrateLegacyAutostart()
+{
+    // Versions up to 1.0.4 were named "Fedora DiskInfo".
+    const QString legacyPath =
+        QFileInfo(autostartPath()).absolutePath() +
+        QStringLiteral(
+            "/fedora-diskinfo.desktop"
+        );
+
+    if (!QFile::exists(legacyPath))
+        return;
+
+    setStartWithSystem(true);
+
+    if (QFile::exists(autostartPath()))
+        QFile::remove(legacyPath);
 }
 
 void MainWindow::setStartWithSystem(
@@ -220,10 +238,10 @@ void MainWindow::setStartWithSystem(
     out
         << "[Desktop Entry]\n"
         << "Type=Application\n"
-        << "Name=Fedora DiskInfo\n"
+        << "Name=Open DiskInfo\n"
         << "Exec=\"" << executable
         << "\" --autostart\n"
-        << "Icon=fedora-diskinfo\n"
+        << "Icon=open-diskinfo\n"
         << "Terminal=false\n";
 }
 

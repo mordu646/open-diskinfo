@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "../mainwindow.h"
-#include "../theme/themebackgroundwidget.h"
-#include "../theme/waifuthemes.h"
 #include "../ui/responsivetablelayout.h"
 
 #include <QCryptographicHash>

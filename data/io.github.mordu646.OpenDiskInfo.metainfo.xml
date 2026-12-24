@@ -1,62 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 SPDX-FileCopyrightText: 2026 PacmanicS
-SPDX-License-Identifier: CC0-1.0
 SPDX-FileCopyrightText: 2026 mordu
-SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-License-Identifier: CC0-1.0
 -->
 <component type="desktop-application">
-  <id>io.github.mordu646.FedoraDiskInfo</id>
+  <id>io.github.mordu646.OpenDiskInfo</id>
 
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
 
-  <name>Fedora DiskInfo</name>
+  <name>Open DiskInfo</name>
   <summary>Monitor S.M.A.R.T. and NVMe drive health on Linux</summary>
   <summary xml:lang="de">S.M.A.R.T.- und NVMe-Laufwerkszustand unter Linux überwachen</summary>
 
   <description>
     <p>
-      Fedora DiskInfo is a Qt-based disk health monitor for Linux with support for
+      Open DiskInfo is a Qt-based disk health monitor for Linux with support for
       S.M.A.R.T., NVMe health data, temperatures, drive statistics, self-tests,
       logs and local history.
     </p>
     <p xml:lang="de">
-      Fedora DiskInfo ist ein Qt-basierter Datenträger-Zustandsmonitor für Linux
+      Open DiskInfo ist ein Qt-basierter Datenträger-Zustandsmonitor für Linux
       mit Unterstützung für S.M.A.R.T., NVMe-Zustandsdaten, Temperaturen,
       Laufwerksstatistiken, Selbsttests, Protokolle und lokalen Verlauf.
     </p>
     <p>
-      It provides a clean interface inspired by CrystalDiskInfo while remaining
-      an independent Linux application.
+      The graphical interface runs without root privileges. Reading drive data is
+      done by a small helper that asks for authorization through polkit.
     </p>
     <p xml:lang="de">
-      Die übersichtliche Benutzeroberfläche ist von CrystalDiskInfo inspiriert,
-      Fedora DiskInfo bleibt jedoch eine unabhängige Linux-Anwendung.
+      Die Oberfläche läuft ohne Root-Rechte. Die Laufwerksdaten liest ein kleines
+      Hilfsprogramm, das die Berechtigung über polkit anfragt.
     </p>
   </description>
 
-  <developer id="mordu">
+  <developer id="io.github.mordu646">
     <name>mordu</name>
   </developer>
 
-  <launchable type="desktop-id">io.github.mordu646.FedoraDiskInfo.desktop</launchable>
+  <launchable type="desktop-id">io.github.mordu646.OpenDiskInfo.desktop</launchable>
 
   <provides>
-    <binary>fedora-diskinfo</binary>
+    <binary>open-diskinfo</binary>
   </provides>
 
   <categories>
     <category>System</category>
-    <category>Utility</category>
   </categories>
 
-  <url type="homepage">https://github.com/mordu646/fedora-diskinfo</url>
-  <url type="vcs-browser">https://github.com/mordu646/fedora-diskinfo</url>
+  <url type="homepage">https://github.com/mordu646/open-diskinfo</url>
+  <url type="bugtracker">https://github.com/mordu646/open-diskinfo/issues</url>
+  <url type="vcs-browser">https://github.com/mordu646/open-diskinfo</url>
 
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.1.0" date="2026-12-24">
+      <description>
+        <p>Rename the application to Open DiskInfo and remove the illustrated background themes.</p>
+      </description>
+    </release>
     <release version="1.0.4" date="2026-08-29">
       <description>
         <p>Add ten optional integrated themes, conservative SATA SSD remaining-life reporting, and themed layout improvements.</p>

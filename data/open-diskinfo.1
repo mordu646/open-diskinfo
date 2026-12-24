@@ -1,0 +1,24 @@
+.\" SPDX-FileCopyrightText: 2026 mordu
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH OPEN-DISKINFO 1 2026-12-24 "Open DiskInfo 1.1.0" "User Commands"
+.SH NAME
+open-diskinfo \- S.M.A.R.T. and NVMe drive health monitor
+.SH SYNOPSIS
+.B open-diskinfo
+.RB [ \-\-autostart ]
+.SH DESCRIPTION
+.B open-diskinfo
+shows the health, temperature and S.M.A.R.T. attributes of ATA and NVMe drives
+in a graphical window.
+The window runs without root privileges.
+Drive data is read by a helper that is started through
+.BR pkexec (1)
+and calls
+.BR smartctl (8).
+.SH OPTIONS
+.TP
+.B \-\-autostart
+Used by the autostart entry when the program is started at login.
+.SH SEE ALSO
+.BR smartctl (8),
+.BR pkexec (1)

@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(LinDiskInfo
-    VERSION 1.0.4
+    VERSION 1.1.0
     LANGUAGES CXX
 )
 
@@ -57,12 +57,8 @@ qt_add_executable(
     src/history/mainwindowhistory.cpp
     src/history/lindiskhistoryplot.cpp
     src/history/lindiskhistoryplot.h
-    src/theme/waifuthemes.cpp
-    src/theme/waifuthemes.h
-    src/theme/themeassetstore.cpp
-    src/theme/themeassetstore.h
-    src/theme/themebackgroundwidget.cpp
-    src/theme/themebackgroundwidget.h
+    src/theme/darkpalette.cpp
+    src/theme/darkpalette.h
     src/ui/responsivetablelayout.cpp
     src/ui/responsivetablelayout.h
     src/smartctlbackend.cpp
@@ -77,27 +73,15 @@ qt_add_resources(
     BASE
         "${CMAKE_CURRENT_SOURCE_DIR}/data/icons/hicolor/256x256/apps"
     FILES
-        data/icons/hicolor/256x256/apps/fedora-diskinfo.png
-)
-
-
-qt_add_resources(
-    lindiskinfo
-    "lindiskinfo_asset_resources"
-    PREFIX
-        "/assets"
-    BASE
-        "${CMAKE_CURRENT_SOURCE_DIR}/data"
-    FILES
-        data/lindiskinfo-assets.bin
+        data/icons/hicolor/256x256/apps/open-diskinfo.png
 )
 
 
 target_compile_definitions(
     lindiskinfo
     PRIVATE
-        LINDISKINFO_HELPER_PATH="${CMAKE_INSTALL_FULL_LIBEXECDIR}/fedora-diskinfo/fedora-diskinfo-helper"
-        FEDORA_DISKINFO_VERSION="${PROJECT_VERSION}"
+        LINDISKINFO_HELPER_PATH="${CMAKE_INSTALL_FULL_LIBEXECDIR}/open-diskinfo/open-diskinfo-helper"
+        OPEN_DISKINFO_VERSION="${PROJECT_VERSION}"
 )
 
 target_link_libraries(
@@ -120,18 +104,18 @@ target_link_libraries(
         Qt6::Core
 )
 
-set_target_properties(lindiskinfo PROPERTIES OUTPUT_NAME fedora-diskinfo)
-set_target_properties(lindiskinfo-helper PROPERTIES OUTPUT_NAME fedora-diskinfo-helper)
+set_target_properties(lindiskinfo PROPERTIES OUTPUT_NAME open-diskinfo)
+set_target_properties(lindiskinfo-helper PROPERTIES OUTPUT_NAME open-diskinfo-helper)
 
 install(
     TARGETS lindiskinfo-helper
     RUNTIME DESTINATION
-        ${CMAKE_INSTALL_LIBEXECDIR}/fedora-diskinfo
+        ${CMAKE_INSTALL_LIBEXECDIR}/open-diskinfo
 )
 
 install(
     FILES
-        data/io.github.mordu646.FedoraDiskInfo.policy
+        data/io.github.mordu646.OpenDiskInfo.policy
     DESTINATION
         ${CMAKE_INSTALL_DATADIR}/polkit-1/actions
 )
@@ -143,14 +127,14 @@ install(
 )
 
 configure_file(
-    data/fedora-diskinfo.desktop.in
-    ${CMAKE_CURRENT_BINARY_DIR}/io.github.mordu646.FedoraDiskInfo.desktop
+    data/open-diskinfo.desktop.in
+    ${CMAKE_CURRENT_BINARY_DIR}/io.github.mordu646.OpenDiskInfo.desktop
     @ONLY
 )
 
 install(
     FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/io.github.mordu646.FedoraDiskInfo.desktop
+        ${CMAKE_CURRENT_BINARY_DIR}/io.github.mordu646.OpenDiskInfo.desktop
     DESTINATION
         ${CMAKE_INSTALL_DATADIR}/applications
 )
@@ -168,7 +152,7 @@ foreach(
 )
     install(
         FILES
-            data/icons/hicolor/${LINDISKINFO_ICON_SIZE}x${LINDISKINFO_ICON_SIZE}/apps/fedora-diskinfo.png
+            data/icons/hicolor/${LINDISKINFO_ICON_SIZE}x${LINDISKINFO_ICON_SIZE}/apps/open-diskinfo.png
         DESTINATION
             ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${LINDISKINFO_ICON_SIZE}x${LINDISKINFO_ICON_SIZE}/apps
     )
@@ -176,14 +160,21 @@ endforeach()
 
 install(
     FILES
-        data/io.github.mordu646.FedoraDiskInfo.metainfo.xml
+        data/io.github.mordu646.OpenDiskInfo.metainfo.xml
     DESTINATION
         ${CMAKE_INSTALL_DATADIR}/metainfo
 )
 
 install(
     FILES
+        data/open-diskinfo.1
+    DESTINATION
+        ${CMAKE_INSTALL_MANDIR}/man1
+)
+
+install(
+    FILES
         LICENSE
     DESTINATION
-        ${CMAKE_INSTALL_DATADIR}/licenses/fedora-diskinfo
+        ${CMAKE_INSTALL_DATADIR}/licenses/open-diskinfo
 )

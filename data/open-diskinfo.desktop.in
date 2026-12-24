@@ -3,15 +3,15 @@
 
 [Desktop Entry]
 Type=Application
-Name=Fedora DiskInfo
+Name=Open DiskInfo
 GenericName=Disk Health Monitor
 GenericName[de]=Datenträger-Zustandsmonitor
 Comment=S.M.A.R.T. and NVMe health monitor for Linux
 Comment[de]=S.M.A.R.T.- und NVMe-Zustandsmonitor für Linux
-Exec=fedora-diskinfo
-Icon=fedora-diskinfo
+Exec=open-diskinfo
+Icon=open-diskinfo
 Terminal=false
-Categories=System;Utility;
+Categories=System;
 Keywords=SMART;NVMe;SSD;HDD;disk;health;
 Keywords[de]=SMART;NVMe;SSD;HDD;Festplatte;Datenträger;Zustand;
 StartupNotify=true

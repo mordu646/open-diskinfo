@@ -3,8 +3,6 @@
 
 #include "mainwindow.h"
 #include "device/atawear.h"
-#include "theme/themebackgroundwidget.h"
-#include "theme/waifuthemes.h"
 #include "ui/responsivetablelayout.h"
 #include <QCryptographicHash>
 #include <QVariantList>
@@ -256,7 +254,7 @@ const QString savedTemperatureUnit =
     applyTheme();
 
     setWindowTitle(
-        QStringLiteral("Fedora DiskInfo %1")
+        QStringLiteral("Open DiskInfo %1")
             .arg(QCoreApplication::applicationVersion())
     );
     resize(1050, 720);

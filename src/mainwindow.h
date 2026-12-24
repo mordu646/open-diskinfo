@@ -29,7 +29,6 @@ class QSystemTrayIcon;
 class QTableWidget;
 class QTimer;
 class QToolButton;
-class ThemeBackgroundWidget;
 class ResponsiveTableLayout;
 class QWidget;
 
@@ -196,6 +195,7 @@ private:
 
     void setStartWithSystem(bool enabled);
     QString autostartPath() const;
+    void migrateLegacyAutostart();
 
     void toggleSerialVisibility();
     void updateSerialButton();
@@ -358,8 +358,6 @@ private:
     QLabel *m_statusLabel = nullptr;
     QTableWidget *m_table = nullptr;
 
-    ThemeBackgroundWidget *m_themeBackground =
-        nullptr;
 
     ResponsiveTableLayout *m_tableLayoutController =
         nullptr;

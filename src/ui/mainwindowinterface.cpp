@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "../mainwindow.h"
-#include "../theme/themebackgroundwidget.h"
 #include "responsivetablelayout.h"
 
 #include <QCryptographicHash>
@@ -121,11 +120,8 @@ void MainWindow::addInfoRow(
 
 void MainWindow::buildInterface()
 {
-    m_themeBackground =
-        new ThemeBackgroundWidget;
-
     QWidget *central =
-        m_themeBackground->contentWidget();
+        new QWidget;
 
     auto *root =
         new QVBoxLayout(central);
@@ -607,7 +603,7 @@ void MainWindow::buildInterface()
     );
 
     setCentralWidget(
-        m_themeBackground
+        central
     );
 
     setHealth(
