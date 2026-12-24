@@ -159,7 +159,7 @@ QMenu *selfTestMenu =
                     QMessageBox::information(
                         this,
                         QStringLiteral(
-                            "LinDiskInfo"
+                            "Open DiskInfo"
                         ),
                         tx(
                             "No drive is currently selected.",
@@ -181,7 +181,7 @@ QMenu *selfTestMenu =
                     QMessageBox::information(
                         this,
                         QStringLiteral(
-                            "LinDiskInfo"
+                            "Open DiskInfo"
                         ),
                         tx(
                             "The selected drive does not provide SMART diagnostics.",
@@ -214,7 +214,7 @@ QMenu *selfTestMenu =
                         QMessageBox::information(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 "This function is available for ATA/SATA drives only.",
@@ -232,7 +232,7 @@ QMenu *selfTestMenu =
                         QMessageBox::question(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 "Start Extended Self-Test?\n\nAn extended self-test may take a long time and can reduce drive performance while it is running.\n\nStart the test now?",
@@ -258,7 +258,7 @@ QMenu *selfTestMenu =
                         QMessageBox::question(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 "Abort running self-test?\n\nSend an abort command to the selected drive?",

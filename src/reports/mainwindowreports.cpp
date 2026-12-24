@@ -23,7 +23,7 @@ QString MainWindow::currentReportText() const
     QTextStream out(&report);
 
     out
-        << "LinDiskInfo "
+        << "Open DiskInfo "
         << QCoreApplication::applicationVersion()
         << "\n";
     out << "===================\n\n";
@@ -141,7 +141,7 @@ void MainWindow::saveTextReport()
                 "Bericht speichern"
             ),
             QStringLiteral(
-                "LinDiskInfo_%1.txt"
+                "Open_DiskInfo_%1.txt"
             ).arg(
                 QDateTime::currentDateTime()
                     .toString(
@@ -172,7 +172,7 @@ void MainWindow::saveTextReport()
 
         QMessageBox::warning(
             this,
-            QStringLiteral("LinDiskInfo"),
+            QStringLiteral("Open DiskInfo"),
             tx(
                 "Unable to save the file.",
                 "Die Datei konnte nicht gespeichert werden."
@@ -196,7 +196,7 @@ void MainWindow::saveImage()
                 "Bild speichern"
             ),
             QStringLiteral(
-                "LinDiskInfo_%1.png"
+                "Open_DiskInfo_%1.png"
             ).arg(
                 QDateTime::currentDateTime()
                     .toString(
@@ -221,7 +221,7 @@ void MainWindow::saveImage()
     if (!grab().save(path, "PNG")) {
         QMessageBox::warning(
             this,
-            QStringLiteral("LinDiskInfo"),
+            QStringLiteral("Open DiskInfo"),
             tx(
                 "Unable to save the image.",
                 "Das Bild konnte nicht gespeichert werden."

@@ -296,7 +296,7 @@ const QString savedTemperatureUnit =
         {
             QMessageBox::critical(
                 this,
-                QStringLiteral("LinDiskInfo"),
+                QStringLiteral("Open DiskInfo"),
                 tx(
                     "Authorization failed or the privileged helper could not be started.\n\n",
                     "Die Autorisierung ist fehlgeschlagen oder der privilegierte Helper konnte nicht gestartet werden.\n\n"
@@ -518,7 +518,7 @@ const QString savedTemperatureUnit =
         {
             QMessageBox::warning(
                 this,
-                QStringLiteral("LinDiskInfo"),
+                QStringLiteral("Open DiskInfo"),
                 message
             );
         }
@@ -629,7 +629,7 @@ if (m_selectedDrive >= 0 &&
 
             QMessageBox::warning(
                 this,
-                QStringLiteral("LinDiskInfo"),
+                QStringLiteral("Open DiskInfo"),
                 driveDisplayIdentifier(drive) + QStringLiteral("\n\n") + message
             );
         }

@@ -525,7 +525,7 @@ void MainWindow::openHistoryGraph()
         QMessageBox::information(
             this,
             QStringLiteral(
-                "LinDiskInfo"
+                "Open DiskInfo"
             ),
             tx(
                 "No drive is currently selected.",
@@ -1086,7 +1086,7 @@ void MainWindow::openHistoryGraph()
                 QMessageBox::question(
                     this,
                     QStringLiteral(
-                        "LinDiskInfo"
+                        "Open DiskInfo"
                     ),
                     tx(
                         "Delete the stored history for the selected drive?",

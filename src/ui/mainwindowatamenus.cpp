@@ -76,7 +76,7 @@ auto actionByName061 =
                         QMessageBox::information(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 "No drive is currently selected.",
@@ -108,7 +108,7 @@ auto actionByName061 =
                         QMessageBox::information(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 "AAM/APM is an ATA feature and is not available for the selected drive.",
@@ -145,7 +145,7 @@ auto actionByName061 =
                         QMessageBox::information(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 "The selected ATA drive reports both AAM and APM as unavailable.",

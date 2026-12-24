@@ -134,7 +134,7 @@ void MainWindow::setupTrayIcon()
 
     m_trayIcon->setToolTip(
         QStringLiteral(
-            "LinDiskInfo"
+            "Open DiskInfo"
         )
     );
 
@@ -196,12 +196,12 @@ void MainWindow::rebuildTrayMenu()
             isVisible() &&
             !isMinimized()
                 ? tx(
-                      "Hide LinDiskInfo",
-                      "LinDiskInfo ausblenden"
+                      "Hide Open DiskInfo",
+                      "Open DiskInfo ausblenden"
                   )
                 : tx(
-                      "Show LinDiskInfo",
-                      "LinDiskInfo anzeigen"
+                      "Show Open DiskInfo",
+                      "Open DiskInfo anzeigen"
                   )
         );
 
@@ -472,7 +472,7 @@ void MainWindow::updateTrayPresentation()
 
     lines.append(
         QStringLiteral(
-            "LinDiskInfo"
+            "Open DiskInfo"
         )
     );
 
@@ -638,7 +638,7 @@ void MainWindow::updateTrayPresentation()
 
                     m_trayIcon->showMessage(
                         QStringLiteral(
-                            "LinDiskInfo"
+                            "Open DiskInfo"
                         ),
                         severity >= 2
                             ? tx(

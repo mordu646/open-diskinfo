@@ -1524,7 +1524,7 @@ SmartctlBackend::mergeDriveLists(
 
 
     // Defensive deduplication by the SAME central identity
-    // used by the rest of LinDiskInfo.
+    // used by the rest of Open DiskInfo.
     QVector<DriveInfo> unique;
 
     unique.reserve(

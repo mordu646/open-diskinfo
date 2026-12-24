@@ -1322,7 +1322,7 @@ void MainWindow::clearDisplay()
     m_currentData = QJsonObject();
 
     m_titleLabel->setText(
-        QStringLiteral("LinDiskInfo")
+        QStringLiteral("Open DiskInfo")
     );
 
     setHealth(

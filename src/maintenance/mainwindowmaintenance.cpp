@@ -437,7 +437,7 @@ void MainWindow::showMaintenanceResult(
 
         box.setWindowTitle(
             QStringLiteral(
-                "LinDiskInfo - "
+                "Open DiskInfo - "
             ) + title
         );
 
@@ -527,7 +527,7 @@ void MainWindow::showMaintenanceResult(
 
     dialog.setWindowTitle(
         QStringLiteral(
-            "LinDiskInfo - "
+            "Open DiskInfo - "
         ) + title
     );
 

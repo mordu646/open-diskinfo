@@ -228,7 +228,7 @@ auto actionByName062 =
                         QMessageBox::information(
                             this,
                             QStringLiteral(
-                                "LinDiskInfo"
+                                "Open DiskInfo"
                             ),
                             tx(
                                 english
@@ -248,30 +248,30 @@ auto actionByName062 =
         addCompatibilityRescan(
             "intelAmdRaidAction",
             QStringLiteral(
-                "Linux does not provide one universal smartctl pass-through type for every Intel or AMD RAID controller. LinDiskInfo will rescan all block devices and controller members exposed by the kernel and smartctl."
+                "Linux does not provide one universal smartctl pass-through type for every Intel or AMD RAID controller. Open DiskInfo will rescan all block devices and controller members exposed by the kernel and smartctl."
             ),
             QStringLiteral(
-                "Linux bietet keinen universellen smartctl-Passthrough-Typ für jeden Intel- oder AMD-RAID-Controller. LinDiskInfo durchsucht alle vom Kernel und von smartctl bereitgestellten Laufwerke und Controller-Mitglieder erneut."
+                "Linux bietet keinen universellen smartctl-Passthrough-Typ für jeden Intel- oder AMD-RAID-Controller. Open DiskInfo durchsucht alle vom Kernel und von smartctl bereitgestellten Laufwerke und Controller-Mitglieder erneut."
             )
         );
 
         addCompatibilityRescan(
             "amdRaidXpertAction",
             QStringLiteral(
-                "AMD RAIDXpert2 has no generic smartctl physical-drive pass-through mode on Linux. Drives exposed individually by the kernel are handled normally. LinDiskInfo will perform a fresh controller scan."
+                "AMD RAIDXpert2 has no generic smartctl physical-drive pass-through mode on Linux. Drives exposed individually by the kernel are handled normally. Open DiskInfo will perform a fresh controller scan."
             ),
             QStringLiteral(
-                "AMD RAIDXpert2 besitzt unter Linux keinen generischen smartctl-Passthrough-Modus für physische Laufwerke. Vom Kernel einzeln bereitgestellte Laufwerke werden normal verarbeitet. LinDiskInfo führt jetzt einen neuen Controller-Scan aus."
+                "AMD RAIDXpert2 besitzt unter Linux keinen generischen smartctl-Passthrough-Modus für physische Laufwerke. Vom Kernel einzeln bereitgestellte Laufwerke werden normal verarbeitet. Open DiskInfo führt jetzt einen neuen Controller-Scan aus."
             )
         );
 
         addCompatibilityRescan(
             "intelVrocAction",
             QStringLiteral(
-                "Intel VROC NVMe members exposed as normal /dev/nvme devices are handled automatically. Firmware-hidden members cannot be invented by LinDiskInfo. A fresh controller scan will now be performed."
+                "Intel VROC NVMe members exposed as normal /dev/nvme devices are handled automatically. Firmware-hidden members cannot be invented by Open DiskInfo. A fresh controller scan will now be performed."
             ),
             QStringLiteral(
-                "Intel-VROC-NVMe-Mitglieder, die als normale /dev/nvme-Geräte bereitgestellt werden, verarbeitet LinDiskInfo automatisch. Von der Firmware verborgene Mitglieder kann LinDiskInfo nicht künstlich sichtbar machen. Jetzt wird ein neuer Controller-Scan durchgeführt."
+                "Intel-VROC-NVMe-Mitglieder, die als normale /dev/nvme-Geräte bereitgestellt werden, verarbeitet Open DiskInfo automatisch. Von der Firmware verborgene Mitglieder kann Open DiskInfo nicht künstlich sichtbar machen. Jetzt wird ein neuer Controller-Scan durchgeführt."
             )
         );
 }

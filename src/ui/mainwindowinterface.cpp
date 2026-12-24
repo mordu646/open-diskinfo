@@ -199,7 +199,7 @@ void MainWindow::buildInterface()
     root->addWidget(driveScroll);
 
     m_titleLabel =
-        new QLabel(QStringLiteral("LinDiskInfo"));
+        new QLabel(QStringLiteral("Open DiskInfo"));
 
     QFont titleFont =
         m_titleLabel->font();
