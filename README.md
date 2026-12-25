@@ -1,66 +1,102 @@
-# Open DiskInfo
+<p align="center">
+  <img src="data/icons/hicolor/128x128/apps/open-diskinfo.png" width="96" alt="Open DiskInfo icon">
+</p>
 
-Independent port of [LinDiskInfo](https://github.com/pacmanics/lindiskinfo) by PacmanicS for Fedora Linux: a Qt 6 based S.M.A.R.T. and NVMe health monitor with a CrystalDiskInfo-inspired interface.
+# Open DiskInfo for Fedora
 
-Ported with the permission of the original author. Licensed under GPL-3.0, see `LICENSE`.
+**Open DiskInfo** shows the health of your hard disks and SSDs: S.M.A.R.T. and NVMe data, temperatures, self-tests and history. The interface is modelled on CrystalDiskInfo, because a familiar look makes switching to Linux a little easier.
 
-Formerly named "Fedora DiskInfo". This project is not affiliated with or endorsed by the Fedora Project or Red Hat.
+🇩🇪 [Deutsche Version](README.de.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/open-diskinfo/)
 
-![Main window](screenshots/main.png)
+> **Independent port** of [LinDiskInfo](https://github.com/pacmanics/lindiskinfo) by PacmanicS, with the permission of the original author. Formerly named "Fedora DiskInfo".
+> Not affiliated with or endorsed by the Fedora Project, Red Hat or CrystalDiskInfo.
 
-## English
+<p align="center">
+  <img src="screenshots/main.png" width="640" alt="Open DiskInfo showing the health and attributes of an NVMe drive">
+</p>
 
-### Install (Fedora 45)
+## Install
 
-    sudo dnf copr enable mordu/open-diskinfo
-    sudo dnf install open-diskinfo
+For Fedora 45 and Rawhide (x86_64):
 
-Start it from the application menu or with `open-diskinfo`. Disk access is granted via polkit (pkexec); the GUI itself runs unprivileged.
+```bash
+sudo dnf copr enable mordu/open-diskinfo
+sudo dnf install open-diskinfo
+```
 
-### Upgrade from Fedora DiskInfo
+Then open **Open DiskInfo** from your app menu or run `open-diskinfo`. Your system asks for an administrator password so the drive data can be read.
 
-    sudo dnf remove fedora-diskinfo
-    sudo dnf copr remove mordu/fedora-diskinfo
+## Usage
 
-Then install as above. Settings and history are kept.
+The top row shows every drive with its health and temperature. Below it you see the details and all attributes of the selected drive. The interface is available in English and German (**Language** menu).
 
-### Build from source
+| Action | Where |
+|---|---|
+| Refresh | <kbd>F5</kbd> |
+| Save the report as text | <kbd>Ctrl</kbd>+<kbd>T</kbd> |
+| Save the window as an image | <kbd>Ctrl</kbd>+<kbd>S</kbd> |
+| Copy the report | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> |
 
-    sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel smartmontools polkit
-    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
-    cmake --build build
-    sudo cmake --install build
+The menus also offer automatic refresh, a graph of the history, a temperature warning, self-tests, SMART logs, a tray icon and start with the system. You can hide the serial number before you share a screenshot.
 
-### Why this port?
+### Updates
 
-People are creatures of habit. The familiar look and feel makes switching to Linux a little easier.
+Open DiskInfo arrives with your regular system updates (`sudo dnf upgrade`).
 
-## Deutsch
+### Coming from Fedora DiskInfo
 
-### Installation (Fedora 45)
+Remove the old package first, then install as above. Your settings and history are kept.
 
-    sudo dnf copr enable mordu/open-diskinfo
-    sudo dnf install open-diskinfo
+```bash
+sudo dnf remove fedora-diskinfo
+sudo dnf copr remove mordu/fedora-diskinfo
+```
 
-Start über das Anwendungsmenü oder mit `open-diskinfo`. Der Zugriff auf die Laufwerke läuft über polkit (pkexec); die Oberfläche selbst läuft ohne Root-Rechte.
+## Remove
 
-### Umstieg von Fedora DiskInfo
+```bash
+sudo dnf remove open-diskinfo
+sudo dnf copr remove mordu/open-diskinfo
+```
 
-    sudo dnf remove fedora-diskinfo
-    sudo dnf copr remove mordu/fedora-diskinfo
+## Troubleshooting
 
-Danach wie oben installieren. Einstellungen und Verlauf bleiben erhalten.
+**No drive data.** Reading it needs administrator rights. Refresh with <kbd>F5</kbd> and confirm the password prompt.
 
-### Selbst bauen
+**Something else?** Please open an [issue](https://github.com/mordu646/open-diskinfo/issues), ideally with the text report (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Check it for your serial number first.
 
-Siehe den englischen Abschnitt oben, die Befehle sind identisch.
+<details>
+<summary><b>Without COPR: build from source</b></summary>
 
-### Warum dieser Port?
+Use either this or COPR, not both.
 
-Der Mensch ist ein Gewohnheitstier. Die vertraute Optik erleichtert den Umstieg auf Linux.
+```bash
+sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel smartmontools polkit
+git clone https://github.com/mordu646/open-diskinfo.git
+cd open-diskinfo
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+sudo cmake --install build
+```
 
-## Credits
+</details>
 
-- Original: [LinDiskInfo](https://github.com/pacmanics/lindiskinfo), Copyright (c) 2026 PacmanicS, https://pacmanics.com
-- Uses Qt 6 and smartmontools / smartctl (GPL-2.0-or-later).
-- Interface inspired by CrystalDiskInfo. No CrystalDiskInfo code or assets are included.
+<details>
+<summary><b>What happens behind the scenes</b></summary>
+
+1. The window runs without root privileges.
+2. A small helper reads the drive data. It is started through polkit (`pkexec`), which asks for the password.
+3. The helper calls `smartctl` from smartmontools and passes the result to the window.
+
+What changed compared to LinDiskInfo is listed in [CHANGES-FEDORA.md](CHANGES-FEDORA.md).
+
+</details>
+
+## License
+
+[GPL-3.0-or-later](LICENSE). Original: [LinDiskInfo](https://github.com/pacmanics/lindiskinfo) © 2026 [PacmanicS](https://pacmanics.com), port © 2026 mordu.
+
+Uses Qt 6 and smartmontools / smartctl (GPL-2.0-or-later). The interface is inspired by CrystalDiskInfo; no CrystalDiskInfo code or assets are included.
+
+---
+by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
