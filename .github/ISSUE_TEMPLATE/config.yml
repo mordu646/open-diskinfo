@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem / Sicherheitslücke
+    url: https://github.com/mordu646/open-diskinfo/security/policy
+    about: Please report it privately. / Bitte vertraulich melden.
+  - name: Wiki
+    url: https://wiki.mordulab.bid
+    about: Guides and help / Anleitungen und Hilfe
+  - name: The original LinDiskInfo / Das Original LinDiskInfo
+    url: https://github.com/pacmanics/lindiskinfo
+    about: Problems that are not about Open DiskInfo belong there. / Probleme, die nicht an Open DiskInfo liegen, gehören dorthin.

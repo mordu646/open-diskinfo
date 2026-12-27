@@ -1,0 +1,64 @@
+name: Bug report / Fehler melden
+description: Something in Open DiskInfo does not work / Etwas in Open DiskInfo funktioniert nicht
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or German, both are fine. Please report security problems [privately](https://github.com/mordu646/open-diskinfo/security/policy) instead.
+
+        Danke fürs Melden! Gerne auf Deutsch oder Englisch. Sicherheitslücken bitte [vertraulich](https://github.com/mordu646/open-diskinfo/security/policy) melden.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / Was ist passiert?"
+      description: "And what did you expect? / Und was hattest du erwartet?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can I reproduce it? / Wie kann ich es nachstellen?"
+      placeholder: "1. … 2. …"
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Terminal: rpm -q open-diskinfo"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "Fedora version / Fedora-Version"
+      description: "Terminal: cat /etc/fedora-release"
+      placeholder: "Fedora Linux 45 (Workstation Edition)"
+    validations:
+      required: true
+  - type: input
+    id: drive
+    attributes:
+      label: "Drive / Laufwerk"
+      description: "Model and connection. / Modell und Anschluss."
+      placeholder: "Samsung SSD 990 PRO, NVMe"
+  - type: dropdown
+    id: install
+    attributes:
+      label: "How did you install it? / Wie installiert?"
+      options:
+        - "COPR"
+        - "Built from source / Selbst gebaut"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: "Text report / Textbericht"
+      description: "Save with Ctrl+T. Remove the serial number first! / Mit Strg+T speichern. Bitte vorher die Seriennummer entfernen!"
+      render: text
+  - type: textarea
+    id: output
+    attributes:
+      label: "Terminal output / Terminal-Ausgabe"
+      description: "Remove private data first. / Bitte vorher private Daten entfernen."
+      render: text
