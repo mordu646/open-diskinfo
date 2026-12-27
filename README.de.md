@@ -8,7 +8,9 @@
 
 🇬🇧 [English version](README.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/open-diskinfo/)
 
-[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+[![Geschrieben in: C++](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/cpp-de.svg)](https://github.com/mordu646/open-diskinfo)
+[![Lizenz: GPL-3.0-or-later](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/gpl-3.0-or-later-de.svg)](LICENSE)
+[![Buy Me a Coffee: mordu](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
 
 > **Unabhängiger Port** von [LinDiskInfo](https://github.com/pacmanics/lindiskinfo) von PacmanicS, mit Erlaubnis des ursprünglichen Autors. Früher hieß er „Fedora DiskInfo“.
 > Kein Projekt von Fedora, Red Hat oder CrystalDiskInfo und nicht von ihnen unterstützt.
